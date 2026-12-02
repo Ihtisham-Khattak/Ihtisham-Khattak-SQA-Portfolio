@@ -4,6 +4,60 @@
 
 export const blogPosts = [
   {
+    slug: "the-account-that-belonged-to-yesterdays-test",
+    title: "The account that belonged to yesterday's test",
+    excerpt:
+      "A test can pass with the right steps and still inspect the wrong user's data. Isolated test accounts make that kind of false confidence much harder to miss.",
+    category: "Test Design",
+    date: "2026-12-02",
+    readTime: 6,
+    tags: ["Test Data", "Isolation", "Regression Testing"],
+    takeaways: [
+      "Give each test a clear owner for the records it creates, changes and removes.",
+      "Use unique identifiers and assert the account context before checking the result.",
+      "Treat cleanup failures as test failures; leftover state is a defect in the test system.",
+    ],
+    body: [
+      {
+        type: "p",
+        text: "The checkout test was green, but the order it had just created was missing from the account under test. It was sitting in a different account, left behind by a run from the previous day. The test had found an order with the right total and stopped there.",
+      },
+      {
+        type: "h2",
+        text: "Make ownership part of the test",
+      },
+      {
+        type: "p",
+        text: "Shared test accounts are convenient until two runs overlap, or one run leaves a record behind. Then a test can satisfy its assertion using data it never created. The fix is to make ownership explicit: create or identify the account for the test, record the unique order identifier, and follow that identifier through the assertion.",
+      },
+      {
+        type: "list",
+        items: [
+          "Use a unique email, reference or correlation ID for each run.",
+          "Check that the signed-in account matches the one the test prepared.",
+          "Assert on the record created in this run, not the first matching record.",
+          "Clean up test-owned data, and fail visibly if cleanup does not complete.",
+        ],
+      },
+      {
+        type: "h2",
+        text: "Prove the test can see the wrong state",
+      },
+      {
+        type: "p",
+        text: "I like to seed a similar-looking record under a second account when checking this path. If the test still passes after I make its own record unavailable, the assertion is too broad. That small negative check tells me more than another successful run against a clean database.",
+      },
+      {
+        type: "quote",
+        text: "A test should be able to tell its own evidence apart from yesterday's leftovers.",
+      },
+      {
+        type: "p",
+        text: "Isolating test data takes a little more setup, but it pays back in trustworthy failures. When the suite reports an order problem, I can see which run created the order, which account owned it and whether cleanup ran. The investigation starts with evidence instead of archaeology.",
+      },
+    ],
+  },
+  {
     slug: "the-bug-that-only-appeared-on-tuesdays",
     title: "The bug that only appeared on Tuesdays",
     excerpt:

@@ -194,10 +194,6 @@ a.blog-back:hover svg {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .post-grid-item.has-featured {
-    grid-column: 1 / -1;
-  }
-
   .post-card.is-featured .post-card-title {
     font-size: clamp(1.55rem, 1.6vw + 1.1rem, 2.1rem);
     max-width: 32ch;

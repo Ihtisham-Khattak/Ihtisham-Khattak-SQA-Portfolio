@@ -56,11 +56,18 @@ All copy lives in [`src/data/portfolioData.js`](src/data/portfolioData.js) and, 
 | `testimonials` | Testimonials |
 | `credentials`, `initiative` | Credentials and the "Keep the Earth Green" banner (alt text) |
 
-**Blog.** `/blog` lists the notes four per page (`?page=2`, `?page=3`), newest first; `/blog/:slug`
+**Blog.** `/blog` lists the notes ten per page (`?page=2`, `?page=3`), newest first; `/blog/:slug`
 renders one article. Each post in `blogPosts` has `slug`, `title`, `excerpt` (used as the card teaser,
 the article lead and the meta description), `category`, `date`, `readTime`, `tags`, `takeaways` and a
-`body` of blocks (`p`, `h2`, `list`, `quote`, `code`). Add a post to that array and it appears in the
-listing and pagination automatically; `featured: true` makes its card span the full row on page one.
+`body` of blocks (`p`, `h2`, `list`, `quote`, `code`). Add a published post to that array and it
+appears in the listing, pagination and generated sitemap; `featured: true` emphasizes its card on
+page one.
+
+**Search indexing.** `npm run build` generates `dist/sitemap.xml` from the homepage, blog listing
+and indexable blog posts, and adds the sitemap URL to the existing `robots.txt`. Set `SITE_URL` in
+`.env.production` or the deployment environment to the canonical production origin. Blog posts may
+provide a verified `lastModified` value; the sitemap omits `lastmod` when that metadata is absent
+rather than treating the publication date as a modification date.
 
 **Projects.** A project shows one of two bodies: a test-case story (`details.problem` / `approach` /
 `outcome`, with `impact` as the headline figure) or plain facts (`facts`: platform, tooling, approach, with a

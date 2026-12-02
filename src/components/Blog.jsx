@@ -4,7 +4,7 @@ import { blogPosts, formatPostDate } from "../data/blogData";
 import { Reveal } from "./Reveal";
 import "./Blog.css";
 
-export const POSTS_PER_PAGE = 4;
+export const POSTS_PER_PAGE = 10;
 
 const DEFAULT_TITLE = "Ihtisham Khattak — Senior QA Engineer";
 
@@ -177,10 +177,6 @@ const Blog = () => {
               <span className="blog-count">
                 {blogPosts.length} notes · {totalPages} pages
               </span>
-              <a href="/" className="link-accent blog-back">
-                <ArrowLeft size={15} strokeWidth={1.8} aria-hidden="true" />
-                Back to the portfolio
-              </a>
             </div>
           </Reveal>
         </div>
@@ -194,7 +190,7 @@ const Blog = () => {
                 <Reveal
                   key={post.slug}
                   delay={index * 0.05}
-                  className={`post-grid-item${post.featured && page === 1 ? " has-featured" : ""}`}
+                  className="post-grid-item"
                 >
                   <PostCard post={post} featured={post.featured && page === 1} />
                 </Reveal>

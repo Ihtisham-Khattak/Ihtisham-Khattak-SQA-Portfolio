@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { portfolioData } from "./data/portfolioData";
+import { getPostBySlug } from "./data/blogData";
 import { useTheme } from "./hooks/useTheme";
 import AuditProvider from "./audit/AuditProvider";
 import Navbar from "./components/Navbar";
@@ -16,24 +17,40 @@ import Credentials from "./components/Credentials";
 import Result from "./components/Result";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
+import Blog from "./components/Blog";
+import BlogPost from "./components/BlogPost";
 import NotFound from "./components/NotFound";
 
-function isHomePath(pathname = window.location.pathname) {
+// Path routing without a router: three real documents (home, the blog index,
+// one blog post) and the in-app 404 for everything else.
+function parseRoute(pathname = window.location.pathname) {
   const path = pathname.replace(/\/+$/, "") || "/";
-  return path === "/" || path === "/index.html";
+  if (path === "/" || path === "/index.html") return { name: "home" };
+  if (path === "/blog") return { name: "blog" };
+
+  const match = path.match(/^\/blog\/([^/]+)$/);
+  if (match) {
+    const slug = decodeURIComponent(match[1]);
+    if (getPostBySlug(slug)) return { name: "post", slug };
+  }
+
+  return { name: "notfound" };
 }
 
 function App() {
   const { theme, setTheme, isDark } = useTheme();
-  const [isNotFound, setIsNotFound] = useState(
-    () => typeof window !== "undefined" && !isHomePath()
+  const [route, setRoute] = useState(() =>
+    typeof window === "undefined" ? { name: "home" } : parseRoute()
   );
 
   useEffect(() => {
-    const sync = () => setIsNotFound(!isHomePath());
+    const sync = () => setRoute(parseRoute());
     window.addEventListener("popstate", sync);
     return () => window.removeEventListener("popstate", sync);
   }, []);
+
+  const isHome = route.name === "home";
+  const isNotFound = route.name === "notfound";
 
   const {
     personal,
@@ -51,16 +68,14 @@ function App() {
   } = portfolioData;
 
   return (
-    <AuditProvider enabled={!isNotFound}>
+    <AuditProvider enabled={isHome}>
       <div className={`app ${isDark ? "dark" : ""} ${isNotFound ? "is-not-found" : ""}`}>
         <a href={isNotFound ? "#not-found-title" : "#main-content"} className="skip-link">
           Skip to content
         </a>
-        <Navbar isNotFound={isNotFound} />
+        <Navbar isHome={isHome} isBlog={route.name === "blog" || route.name === "post"} />
         <main id="main-content">
-          {isNotFound ? (
-            <NotFound />
-          ) : (
+          {isHome && (
             <>
               <Hero data={hero} personal={personal} portraitAlt={about.portraitAlt} />
               <Stats data={stats} />
@@ -76,8 +91,11 @@ function App() {
               <Contact contactInfo={personal} />
             </>
           )}
+          {route.name === "blog" && <Blog />}
+          {route.name === "post" && <BlogPost slug={route.slug} />}
+          {isNotFound && <NotFound />}
         </main>
-        <Footer personal={personal} theme={theme} onSetTheme={setTheme} isNotFound={isNotFound} />
+        <Footer personal={personal} theme={theme} onSetTheme={setTheme} isHome={isHome} />
       </div>
     </AuditProvider>
   );

@@ -41,7 +41,8 @@ npm run dev
 
 ## Editing content
 
-All copy lives in [`src/data/portfolioData.js`](src/data/portfolioData.js); components never hold content.
+All copy lives in [`src/data/portfolioData.js`](src/data/portfolioData.js) and, for the blog,
+[`src/data/blogData.js`](src/data/blogData.js); components never hold content.
 
 | Key | Section |
 |-----|---------|
@@ -54,6 +55,12 @@ All copy lives in [`src/data/portfolioData.js`](src/data/portfolioData.js); comp
 | `aiTesting`, `process` | AI Testing, Process |
 | `testimonials` | Testimonials |
 | `credentials`, `initiative` | Credentials and the "Keep the Earth Green" banner (alt text) |
+
+**Blog.** `/blog` lists the notes four per page (`?page=2`, `?page=3`), newest first; `/blog/:slug`
+renders one article. Each post in `blogPosts` has `slug`, `title`, `excerpt` (used as the card teaser,
+the article lead and the meta description), `category`, `date`, `readTime`, `tags`, `takeaways` and a
+`body` of blocks (`p`, `h2`, `list`, `quote`, `code`). Add a post to that array and it appears in the
+listing and pagination automatically; `featured: true` makes its card span the full row on page one.
 
 **Projects.** A project shows one of two bodies: a test-case story (`details.problem` / `approach` /
 `outcome`, with `impact` as the headline figure) or plain facts (`facts`: platform, tooling, approach, with a

@@ -2,9 +2,11 @@
 
 ## Overview
 
-Client-only SPA (no backend). Navigation uses hash anchors to twelve sections. Unknown paths render the
-in-app 404 (`NotFound`), and the build copies `index.html` to `404.html`. `public/brand/` is a standalone
-static page (the brand kit) served as-is at `/brand/`.
+Client-only SPA (no backend). Navigation uses hash anchors to twelve sections. Three documents are rendered
+from the path, with no router library (`parseRoute` in `App.jsx`): `/` (the portfolio), `/blog` (the note
+index, paginated through `?page=N`) and `/blog/:slug` (one article, from `src/data/blogData.js`). Unknown
+paths and unknown slugs render the in-app 404 (`NotFound`), and the build copies `index.html` to
+`404.html`. `public/brand/` is a standalone static page (the brand kit) served as-is at `/brand/`.
 
 ```
 Browser
@@ -35,6 +37,8 @@ src/
   components/    One component per section, co-located CSS
     BugHunt      About: lens, X-ray layer and three planted bugs (pointer, touch, keyboard)
     Projects     Scroll-snap carousel (buttons, arrow keys, live counter)
+    Blog         Note index with URL-driven pagination
+    BlogPost     One article: body blocks, takeaways, newer/older links
     Result       Run summary card; lines print when scrolled into view
     Frame        Window with a glow, used for illustrations
     Illustrations  Inline SVG: PipelineDiagram, ChatProbe

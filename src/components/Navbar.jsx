@@ -17,14 +17,14 @@ const links = [
 ];
 
 // Floating glass pill, centred at the top: wordmark, links, and two actions.
-export default function Navbar({ isNotFound = false }) {
+export default function Navbar({ isHome = true, isBlog = false }) {
   const [active, setActive] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
   const reducedMotion = usePrefersReducedMotion();
-  const href = (id) => (isNotFound ? `/#${id}` : `#${id}`);
+  const href = (id) => (isHome ? `#${id}` : `/#${id}`);
 
   useEffect(() => {
-    if (isNotFound) return undefined;
+    if (!isHome) return undefined;
     const sections = links.map((l) => document.getElementById(l.id)).filter(Boolean);
     const io = new IntersectionObserver(
       (entries) => {
@@ -37,7 +37,7 @@ export default function Navbar({ isNotFound = false }) {
     );
     sections.forEach((s) => io.observe(s));
     return () => io.disconnect();
-  }, [isNotFound]);
+  }, [isHome]);
 
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
@@ -77,7 +77,7 @@ export default function Navbar({ isNotFound = false }) {
     <>
       <header className="nav">
         <div className="nav-pill">
-          <a href={isNotFound ? "/" : "#top"} className="nav-brand" onClick={closeMenu}>
+          <a href={isHome ? "#top" : "/"} className="nav-brand" onClick={closeMenu}>
             <img className="nav-logo logo-on-light" src={ikMark} alt="" width="32" height="32" />
             <img className="nav-logo logo-on-dark" src={ikMarkInverse} alt="" width="32" height="32" />
             <span className="nav-name">Ihtisham Khattak</span>
@@ -94,6 +94,13 @@ export default function Navbar({ isNotFound = false }) {
                 {l.name}
               </a>
             ))}
+            <a
+              href="/blog"
+              className={isBlog ? "is-active" : ""}
+              aria-current={isBlog ? "page" : undefined}
+            >
+              Blog
+            </a>
           </nav>
 
           <div className="nav-actions">
@@ -150,6 +157,17 @@ export default function Navbar({ isNotFound = false }) {
                   </a>
                 </li>
               ))}
+              <li>
+                <a
+                  href="/blog"
+                  className={isBlog ? "is-active" : ""}
+                  aria-current={isBlog ? "page" : undefined}
+                  onClick={closeMenu}
+                >
+                  <span aria-hidden="true">{String(links.length + 1).padStart(2, "0")}</span>
+                  Blog
+                </a>
+              </li>
             </ul>
             <a
               href={resumePDF}

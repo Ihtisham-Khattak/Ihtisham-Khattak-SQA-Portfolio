@@ -15,11 +15,11 @@ const links = [
 ];
 
 // The colophon: wordmark, email and theme switcher, then links and the real run status.
-const Footer = ({ personal, theme, onSetTheme, isNotFound = false }) => {
+const Footer = ({ personal, theme, onSetTheme, isHome = true }) => {
   const audit = useAudit();
   const reducedMotion = usePrefersReducedMotion();
   const toTop = (event) => {
-    if (isNotFound) return;
+    if (!isHome) return;
     event.preventDefault();
     window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
   };
@@ -36,7 +36,7 @@ const Footer = ({ personal, theme, onSetTheme, isNotFound = false }) => {
     <footer className="footer">
       <div className="container">
         <div className="footer-top">
-          <a href={isNotFound ? "/" : "#top"} className="footer-brand" onClick={toTop}>
+          <a href={isHome ? "#top" : "/"} className="footer-brand" onClick={toTop}>
             <img className="nav-logo logo-on-light" src={ikMark} alt="" width="32" height="32" />
             <img className="nav-logo logo-on-dark" src={ikMarkInverse} alt="" width="32" height="32" />
             {personal.name}
@@ -70,10 +70,11 @@ const Footer = ({ personal, theme, onSetTheme, isNotFound = false }) => {
         <div className="footer-bottom">
           <nav className="footer-nav" aria-label="Footer">
             {links.map((l) => (
-              <a key={l.id} href={isNotFound ? `/#${l.id}` : `#${l.id}`}>
+              <a key={l.id} href={isHome ? `#${l.id}` : `/#${l.id}`}>
                 {l.name}
               </a>
             ))}
+            <a href="/blog">Blog</a>
           </nav>
           <p className="footer-meta">
             <span>
@@ -85,10 +86,10 @@ const Footer = ({ personal, theme, onSetTheme, isNotFound = false }) => {
             </span>
           </p>
           <a
-            href={isNotFound ? "/" : "#top"}
+            href={isHome ? "#top" : "/"}
             className="back-to-top"
             onClick={toTop}
-            aria-label={isNotFound ? "Back to home" : "Back to top"}
+            aria-label={isHome ? "Back to top" : "Back to home"}
           >
             <ArrowUp size={16} strokeWidth={1.75} aria-hidden="true" />
           </a>

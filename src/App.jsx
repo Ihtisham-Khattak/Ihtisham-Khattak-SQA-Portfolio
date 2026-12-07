@@ -117,7 +117,7 @@ function App() {
               <Stats data={stats} />
               <About data={about} />
               <Services data={services} />
-              <Skills data={skills} experience={experience} />
+              <Skills data={skills} />
               <Experience data={experience} />
               <Projects data={projects} />
               <AITesting data={aiTesting} />

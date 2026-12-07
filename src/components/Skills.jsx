@@ -3,14 +3,6 @@ import { Reveal, RevealGroup, RevealItem } from "./Reveal";
 import { SkillIcon } from "./SkillIcon";
 import "./Skills.css";
 
-// Where a skill is "seen in" is derived from the experience tags already in the
-// data. A skill is matched only when a tag names it, or is an obvious umbrella for
-// it; nothing is inferred beyond that.
-const UMBRELLA = {
-  "AI/LLM Testing": ["AI Chatbot Testing", "LLM Testing"],
-  Regression: ["Regression Testing"],
-};
-
 const GROUP_ICON = {
   "testing-ai": "brain",
   "automation-api": "automation",
@@ -20,13 +12,7 @@ const GROUP_ICON = {
   methodologies: "agile",
 };
 
-function seenIn(skill, experience) {
-  return experience
-    .filter((job) => job.tags.some((tag) => tag === skill || UMBRELLA[tag]?.includes(skill)))
-    .map((job) => job.company.split(" ")[0]);
-}
-
-const Skills = ({ data, experience }) => {
+const Skills = ({ data }) => {
   const words = data.title.split(" ");
   const tail = words.pop();
   const lead = words.join(" ");
@@ -35,8 +21,8 @@ const Skills = ({ data, experience }) => {
       <Reveal className="sec-head has-aside">
         <SecTitle id="skills-title" lead={lead} tail={tail} />
         <p className="sec-aside">
-          Grouped by discipline. A company name on the right means the skill appears in that
-          role&apos;s focus areas.
+          Grouped by discipline across manual QA, test automation, AI evaluation, API security,
+          and delivery.
         </p>
       </Reveal>
 
@@ -59,21 +45,12 @@ const Skills = ({ data, experience }) => {
                 </span>
               </header>
               <ul className="skill-list">
-                {group.items.map((item) => {
-                  const seen = seenIn(item.label, experience);
-                  return (
-                    <li key={item.label} className="skill-row">
-                      <SkillIcon name={item.icon} size={17} />
-                      <span className="skill-name">{item.label}</span>
-                      {seen.length > 0 && (
-                        <span className="skill-seen">
-                          <span className="sr-only">Seen in </span>
-                          {seen.join(", ")}
-                        </span>
-                      )}
-                    </li>
-                  );
-                })}
+                {group.items.map((item) => (
+                  <li key={item.label} className="skill-row">
+                    <SkillIcon name={item.icon} size={17} />
+                    <span className="skill-name">{item.label}</span>
+                  </li>
+                ))}
               </ul>
             </div>
           </RevealItem>

@@ -149,7 +149,7 @@ export const servicesData = [
       "Multi-Turn Context Retention Test Matrix",
       "Adversarial & Prompt Injection Finding Report",
     ],
-    projectIds: ["nexa", "nextpak"],
+    projectIds: [],
     articleSlugs: [
       "testing-chatbots-for-hallucination",
       "context-retention-the-memory-test",

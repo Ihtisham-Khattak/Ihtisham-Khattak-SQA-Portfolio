@@ -52,12 +52,15 @@ const Hero = ({ data, personal, portraitAlt }) => {
           </RevealItem>
 
           <RevealItem className="hero-cta">
-            <a href="#experience" className="btn btn-ghost">
-              View My Work
-            </a>
             <Magnetic href="#contact" className="btn btn-primary">
-              Get in Touch
+              Request a QA Audit
             </Magnetic>
+            <a href="#experience" className="btn btn-ghost">
+              View Experience
+            </a>
+            <a href="#projects" className="btn btn-ghost">
+              Case Studies
+            </a>
           </RevealItem>
 
           <RevealItem as="ul" className="hero-social" aria-label="Social links">

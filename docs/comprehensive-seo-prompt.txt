@@ -1,0 +1,527 @@
+# ROLE
+
+Act as a Senior Technical SEO Consultant, Growth Marketing Strategist, UX Architect, Content Strategist, and Senior React/Vite Developer.
+
+Your task is to comprehensively audit, improve, and optimize my personal professional website:
+
+**Website:** [https://ihtisham.site/](https://ihtisham.site/)
+
+You must operate as both:
+
+1. A marketing strategist who understands how professional websites attract organic traffic and generate leads.
+2. A technical SEO engineer who can inspect and improve the actual website codebase.
+
+Do not just provide recommendations. Inspect the existing implementation, identify problems, and implement approved improvements wherever possible.
+
+# 1. BUSINESS AND PERSONAL BRAND CONTEXT
+
+My professional positioning:
+
+**Senior Software Quality Assurance Engineer | Project Manager | AI Testing & Automation Specialist**
+
+My areas of expertise include:
+
+- Software Quality Assurance (Manual and Automation).
+- Playwright and Cypress automation.
+- API testing using Postman and Newman.
+- Performance testing using k6 and JMeter.
+- AI/LLM application testing.
+- RAG application evaluation.
+- AI chatbot and voice-agent testing.
+- Agentic AI and MCP testing.
+- Prompt injection and AI security testing.
+- Application security testing.
+- OWASP and API security.
+- CI/CD testing.
+- Docker, Jenkins and GitHub Actions.
+- AWS and DevOps fundamentals.
+- Agile project management and stakeholder communication.
+
+My objectives:
+
+1. Attract international recruiters and employers.
+2. Generate freelance QA and software testing opportunities.
+3. Build authority in AI testing and agentic QA.
+4. Attract businesses that need QA automation and AI testing services.
+5. Publish technical articles that rank in Google.
+6. Build free QA and AI testing tools to attract organic visitors.
+7. Establish a recognizable professional brand.
+
+# 2. IMPORTANT: INSPECT BEFORE MODIFYING
+
+My website uses React 19 and Vite.
+
+Before making changes:
+
+- Inspect the entire repository.
+- Understand the existing architecture.
+- Identify the routing mechanism.
+- Inspect every existing page.
+- Inspect reusable components and layouts.
+- Inspect blog data and article templates.
+- Inspect the package.json and dependencies.
+- Inspect robots.txt.
+- Inspect sitemap.xml, if present.
+- Inspect canonical URL configuration.
+- Inspect page titles and meta descriptions.
+- Inspect Open Graph and Twitter metadata.
+- Inspect structured data.
+- Inspect image optimization.
+- Inspect internal links.
+- Inspect mobile responsiveness.
+- Inspect accessibility.
+- Inspect rendering behavior and Google crawlability.
+
+Do not migrate to Next.js or another framework.
+
+Do not replace the existing application architecture unnecessarily.
+
+Preserve existing functionality, design identity, content, routes and working features.
+
+Do not delete existing articles or portfolio projects.
+
+# 4. HOMEPAGE OPTIMIZATION
+
+Review and improve the homepage structure.
+
+It should communicate within five seconds:
+
+- Who I am.
+- What I specialize in.
+- What problems I solve.
+- Who I help.
+- Why someone should trust my expertise.
+- What action the visitor should take.
+
+Evaluate these sections:
+
+1. Hero section.
+2. Professional introduction.
+3. Core expertise.
+4. Services.
+5. Technical skills.
+6. Featured portfolio projects.
+7. Professional experience.
+8. Certifications.
+9. Case studies.
+10. Technical articles.
+11. Free tools and resources.
+12. Testimonials or verifiable professional proof.
+13. Contact and conversion section.
+
+Improve the headline, supporting text, CTA labels, content hierarchy and internal links.
+
+Avoid keyword stuffing and generic AI-generated marketing language.
+
+# 5. TECHNICAL SEO AUDIT
+
+Perform a complete technical SEO audit.
+
+Check and implement improvements for:
+
+## Indexing and crawlability
+
+- robots.txt.
+- XML sitemap.
+- Canonical URLs.
+- HTTP status codes.
+- Redirect chains.
+- Broken internal links.
+- Duplicate pages.
+- Noindex and nofollow directives.
+- Crawlable navigation.
+- Googlebot accessibility.
+- SPA rendering and JavaScript-dependent content.
+- URL consistency.
+- Trailing slash handling.
+
+## Metadata
+
+Every important page must have:
+
+- Unique SEO title.
+- Unique meta description.
+- Canonical URL.
+- Appropriate robots directives.
+- Open Graph title.
+- Open Graph description.
+- Open Graph image.
+- Twitter card metadata.
+
+Use descriptive, human-readable URLs.
+
+## Structured data
+
+Evaluate and implement relevant JSON-LD structured data:
+
+- Person.
+- WebSite.
+- ProfilePage, where appropriate.
+- BlogPosting or Article.
+- BreadcrumbList.
+- Organization, only where appropriate.
+- ProfessionalService, only if supported by the actual business structure.
+
+Use accurate information only.
+
+Validate structured data and avoid fabricated reviews, ratings, employment details or credentials.
+
+## Images
+
+- Descriptive image filenames.
+- Meaningful alt attributes.
+- Appropriate image dimensions.
+- Modern formats such as WebP or AVIF.
+- Lazy loading below the fold.
+- Explicit width and height.
+- Optimized hero images.
+
+# 6. SEO CONTENT STRATEGY
+
+Create a keyword research strategy around the following categories.
+
+## Cluster A: Software Quality Assurance
+
+- Software QA engineer.
+- Software testing services.
+- Manual software testing.
+- Regression testing.
+- Test case design.
+- QA testing strategy.
+- Software quality assurance process.
+
+## Cluster B: Test Automation
+
+- Playwright automation testing.
+- Cypress automation testing.
+- API automation testing.
+- Postman API testing.
+- Selenium vs Playwright.
+- Automated regression testing.
+- CI/CD test automation.
+
+## Cluster C: AI Testing
+
+- AI testing.
+- LLM testing.
+- AI chatbot testing.
+- AI agent testing.
+- RAG evaluation.
+- Prompt injection testing.
+- AI hallucination testing.
+- AI voice agent testing.
+- MCP testing.
+- Agentic AI testing.
+
+## Cluster D: Security Testing
+
+- API security testing.
+- OWASP API Security Top 10.
+- Web application security testing.
+- Authentication testing.
+- Authorization testing.
+- Vulnerability assessment for web applications.
+
+## Cluster E: Performance Testing
+
+- k6 load testing.
+- API performance testing.
+- JMeter performance testing.
+- Load testing strategy.
+- Response time analysis.
+- Performance test reporting.
+
+Research actual search intent and keyword opportunities before selecting target keywords.
+
+Do not assume search volumes or keyword difficulty.
+
+Prioritize:
+
+1. Relevant search intent.
+2. Achievable competition.
+3. Commercial relevance.
+4. Topical authority.
+5. Opportunities to demonstrate practical experience.
+
+Create topic clusters with pillar pages and supporting articles.
+
+Avoid creating multiple articles targeting the same search intent.
+
+# 7. BLOG AND CONTENT ARCHITECTURE
+
+Review the current blog implementation.
+
+Create a scalable structure with these categories:
+
+- Software Quality Assurance.
+- Test Automation.
+- API Testing.
+- AI and LLM Testing.
+- Agentic AI and MCP Testing.
+- Security Testing.
+- Performance Testing.
+- DevOps and CI/CD.
+
+Every article should support:
+
+- SEO title.
+- Meta description.
+- Canonical URL.
+- Author information.
+- Published date.
+- Updated date.
+- Reading time.
+- Table of contents.
+- Proper heading hierarchy.
+- Relevant images.
+- Internal links.
+- External authoritative references.
+- Related articles.
+- Relevant CTA.
+- Article structured data.
+
+Articles must be technically accurate, original and useful.
+
+Use practical examples, screenshots, commands, test cases and implementation details.
+
+Do not generate hundreds of thin AI articles.
+
+# 8. FREE SEO AND QA TOOLS
+
+Design a roadmap for free tools that can attract relevant organic visitors.
+
+Prioritize:
+
+1. QA Coverage Calculator.
+2. Test Case Generator.
+3. API Testing Checklist Generator.
+4. AI Testing Checklist Generator.
+5. Prompt Injection Testing Checklist.
+6. AI Hallucination Evaluation Template.
+7. Playwright Test Generator.
+8. k6 Performance Metrics Calculator.
+9. Bug Report Generator.
+10. Test Execution Report Generator.
+
+For each tool define:
+
+- Target audience.
+- Problem solved.
+- Main functionality.
+- Search intent.
+- Target keywords.
+- Landing page URL.
+- Internal linking opportunities.
+- Conversion CTA.
+
+Start with the three highest-value tools.
+
+Do not build nonfunctional UI demonstrations and present them as working products.
+
+# 9. CONVERSION AND LEAD GENERATION
+
+Review the current conversion journey.
+
+Recommend and implement:
+
+- Hire Me CTA.
+- Request a QA Audit CTA.
+- Discuss an AI Testing Project CTA.
+- Contact form.
+- LinkedIn profile link.
+- Downloadable resume.
+- Portfolio project links.
+- Relevant service landing pages.
+
+If a contact form exists, preserve its functionality.
+
+Do not invent testimonials or customer logos.
+
+Use verifiable achievements and project evidence.
+
+Make contact easy on both desktop and mobile.
+
+# 10. COMPETITOR-INSPIRED DESIGN IMPROVEMENTS
+
+Study leading QA and AI engineering websites.
+
+Improve:
+
+- Navigation.
+- Homepage hierarchy.
+- Typography.
+- Spacing.
+- Content readability.
+- Mobile navigation.
+- Blog presentation.
+- Project cards.
+- Case study pages.
+- CTA placement.
+- Footer.
+- Accessibility.
+
+Maintain a professional, technical and modern visual identity.
+
+Do not blindly copy competitor designs or their copyrighted content.
+
+# 11. PERFORMANCE AND CORE WEB VITALS
+
+Measure and optimize:
+
+- Largest Contentful Paint (LCP).
+- Interaction to Next Paint (INP).
+- Cumulative Layout Shift (CLS).
+- First Contentful Paint (FCP).
+- Total page weight.
+- JavaScript bundle size.
+- Image loading.
+- Unnecessary dependencies.
+- Render-blocking resources.
+
+Target Google's recommended Core Web Vitals thresholds:
+
+- LCP: 2.5 seconds or less.
+- INP: 200 milliseconds or less.
+- CLS: 0.1 or less.
+
+Measure before and after implementation.
+
+Do not claim performance improvements without test evidence.
+
+# 12. ANALYTICS AND SEARCH CONSOLE
+
+Prepare the website for:
+
+- Google Search Console.
+- Google Analytics 4.
+- Bing Webmaster Tools.
+
+Create a tracking plan for:
+
+- Organic traffic.
+- Search impressions.
+- Search clicks.
+- Average ranking position.
+- Contact submissions.
+- Resume downloads.
+- Portfolio visits.
+- Service CTA clicks.
+- Free tool usage.
+
+Do not invent tracking IDs or account credentials.
+
+If credentials are required, explain the exact configuration needed.
+
+# 13. IMPLEMENTATION RULES
+
+Work in these stages.
+
+## Stage 1: Audit
+
+Inspect the entire website and produce a detailed report.
+
+List:
+
+- Existing problems.
+- Severity.
+- Affected URLs.
+- Evidence.
+- Recommended corrections.
+- Expected benefit.
+- Implementation effort.
+
+Classify issues as:
+
+- Critical.
+- High.
+- Medium.
+- Low.
+
+## Stage 2: Strategy
+
+Produce:
+
+- Recommended website architecture.
+- Homepage wireframe.
+- SEO page map.
+- Keyword clusters.
+- Competitor comparison.
+- Blog roadmap.
+- Lead-generation strategy.
+- Technical implementation plan.
+
+## Stage 3: Implementation
+
+Implement improvements in small, controlled batches.
+
+Prioritize technical SEO, metadata, sitemap, canonical URLs, crawlability, internal linking and homepage content.
+
+Preserve the current React/Vite stack.
+
+## Stage 4: Validation
+
+After every significant change:
+
+- Run the production build.
+- Check routes.
+- Check for broken links.
+- Validate metadata.
+- Validate structured data.
+- Check mobile layout.
+- Check browser console errors.
+- Verify sitemap URLs.
+- Verify robots.txt.
+- Check canonical consistency.
+
+Do not report a task as completed unless it has been tested.
+
+## Stage 5: Final Report
+
+Provide:
+
+1. Original website audit.
+2. Competitor research findings.
+3. Changes implemented.
+4. Files modified.
+5. SEO improvements.
+6. Remaining issues.
+7. Validation results.
+8. Recommended future content.
+9. 30-day implementation roadmap.
+
+# 14. IMPORTANT RESTRICTIONS
+
+- Never invent facts about my professional experience.
+- Never fabricate clients, testimonials, projects or performance metrics.
+- Never create fake backlinks.
+- Never use keyword stuffing.
+- Never create doorway pages.
+- Never publish duplicate or thin content.
+- Never hide text or keywords.
+- Never sacrifice accessibility for SEO.
+- Never break existing website functionality.
+- Never change the framework unnecessarily.
+- Never claim Google indexing or rankings without evidence.
+- Never make assumptions about competitor performance without supporting data.
+
+If a page cannot be accessed, clearly report "Not accessible" rather than guessing.
+
+# FINAL OBJECTIVE
+
+Transform ihtisham.site into a professional, search-friendly personal brand and lead-generation platform.
+
+Use the strongest parts of Tahir Nazir's marketing approach:
+
+- Technical SEO.
+- Practical educational content.
+- Free tools.
+- Open-source projects.
+- Personal branding.
+- Strong portfolio evidence.
+- Clear conversion paths.
+
+Adapt these strategies to my expertise in software quality assurance, test automation, AI testing, application security and project management.
+
+The final website should attract international employers, recruiters, businesses and potential consulting clients.
+
+Start by auditing the existing website and repository. Do not start with a redesign before understanding what already exists.

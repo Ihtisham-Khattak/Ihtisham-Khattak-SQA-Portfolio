@@ -2,14 +2,26 @@
 // `body` is a list of blocks: { type: "p" | "h2" | "list" | "quote" | "code" }.
 // Posts are listed newest first; the listing page paginates this array in order.
 
+export const BLOG_CATEGORIES = [
+  "Software Quality Assurance",
+  "Test Automation",
+  "API Testing",
+  "AI and LLM Testing",
+  "Agentic AI and MCP Testing",
+  "Application Security Testing",
+  "Performance Testing",
+  "DevOps and CI/CD",
+];
+
 export const blogPosts = [
   {
     slug: "the-account-that-belonged-to-yesterdays-test",
     title: "The account that belonged to yesterday's test",
     excerpt:
       "A test can pass with the right steps and still inspect the wrong user's data. Isolated test accounts make that kind of false confidence much harder to miss.",
-    category: "Test Design",
+    category: "Software Quality Assurance",
     date: "2026-12-02",
+    lastModified: "2026-12-02",
     readTime: 6,
     tags: ["Test Data", "Isolation", "Regression Testing"],
     takeaways: [
@@ -62,8 +74,9 @@ export const blogPosts = [
     title: "The bug that only appeared on Tuesdays",
     excerpt:
       "A checkout total was wrong for a handful of customers, once a week, at the same hour. The test case was never the problem, the calendar was.",
-    category: "Debugging",
+    category: "Software Quality Assurance",
     date: "2026-11-24",
+    lastModified: "2026-11-24",
     readTime: 6,
     featured: true,
     tags: ["Exploratory Testing", "Localization", "Test Design"],
@@ -121,8 +134,9 @@ export const blogPosts = [
     title: "Driving a browser with an agent, and knowing when to stop",
     excerpt:
       "Playwright MCP lets an agent explore an app the way a tester would. It is genuinely useful, and it is not a replacement for a suite you can read.",
-    category: "Automation",
+    category: "Agentic AI and MCP Testing",
     date: "2026-11-12",
+    lastModified: "2026-11-12",
     readTime: 7,
     tags: ["Playwright MCP", "AI-Assisted Testing", "Automation"],
     takeaways: [
@@ -184,8 +198,9 @@ export const blogPosts = [
     title: "How I test a chatbot for hallucination",
     excerpt:
       "You cannot assert that a model is truthful in general. You can assert that it stays inside a known body of facts, and you can prove when it leaves.",
-    category: "AI Testing",
+    category: "AI and LLM Testing",
     date: "2026-10-29",
+    lastModified: "2026-10-29",
     readTime: 8,
     tags: ["LLM Testing", "Hallucination", "Evaluation"],
     takeaways: [
@@ -247,8 +262,9 @@ export const blogPosts = [
     title: "A test plan is a risk map, not a checklist",
     excerpt:
       "Coverage you cannot justify is coverage you cannot defend. The document that matters names what could break, how badly, and who would notice.",
-    category: "Strategy",
+    category: "Software Quality Assurance",
     date: "2026-10-16",
+    lastModified: "2026-10-16",
     readTime: 5,
     tags: ["Test Strategy", "Risk", "Planning"],
     takeaways: [
@@ -296,8 +312,9 @@ export const blogPosts = [
     title: "Flaky tests are a signal, not noise",
     excerpt:
       "A test that fails one run in twenty is telling you something about the system. Deleting it only removes the messenger.",
-    category: "Automation",
+    category: "Test Automation",
     date: "2026-09-30",
+    lastModified: "2026-09-30",
     readTime: 6,
     tags: ["Test Reliability", "CI/CD", "Playwright"],
     takeaways: [
@@ -354,6 +371,7 @@ export const blogPosts = [
       "The 200 response is the least interesting thing an endpoint can return. The contract is in the failures, the limits and the ordering.",
     category: "API Testing",
     date: "2026-09-14",
+    lastModified: "2026-09-14",
     readTime: 6,
     tags: ["API Testing", "Postman", "Contract"],
     takeaways: [
@@ -399,8 +417,9 @@ export const blogPosts = [
     title: "Context retention: the memory test most chatbots fail",
     excerpt:
       "Ask a model to remember a preference for thirty turns and you will find the failure seam quickly. It is rarely where the demo suggests.",
-    category: "AI Testing",
+    category: "AI and LLM Testing",
     date: "2026-08-28",
+    lastModified: "2026-08-28",
     readTime: 7,
     tags: ["LLM Testing", "Context Retention", "Chatbots"],
     takeaways: [
@@ -450,8 +469,9 @@ export const blogPosts = [
     title: "Reading a coverage number honestly",
     excerpt:
       "Ninety-five percent coverage can mean a well-tested product or an exhausted team. The number alone cannot tell you which.",
-    category: "Metrics",
+    category: "Software Quality Assurance",
     date: "2026-08-11",
+    lastModified: "2026-08-11",
     readTime: 5,
     tags: ["Coverage", "Metrics", "Reporting"],
     takeaways: [
@@ -496,8 +516,9 @@ export const blogPosts = [
     title: "Exploratory testing inside a two-week sprint",
     excerpt:
       "Exploratory testing is not what is left after the scripted cases. Give it a charter, an hour and a place in the definition of done.",
-    category: "Practice",
+    category: "Software Quality Assurance",
     date: "2026-07-24",
+    lastModified: "2026-07-24",
     readTime: 5,
     tags: ["Exploratory Testing", "Agile", "Test Design"],
     takeaways: [

@@ -1,15 +1,61 @@
 import { useEffect } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Clock, PenLine } from "lucide-react";
 import { blogPosts, formatPostDate, getPostBySlug } from "../data/blogData";
+import { portfolioData } from "../data/portfolioData";
+import { applyPageSeo, buildBlogPostJsonLd } from "../utils/seo";
 import { Reveal } from "./Reveal";
 import "./BlogPost.css";
 
-const DEFAULT_TITLE = "Ihtisham Khattak — Senior QA Engineer";
+function slugifyHeading(text) {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+}
+
+const CATEGORY_LINKS = {
+  "Software Quality Assurance": {
+    service: { slug: "software-quality-assurance", label: "Software QA Services" },
+    tool: { slug: "bug-report-generator", label: "Bug Report Generator" },
+  },
+  "Test Automation": {
+    service: { slug: "test-automation", label: "Playwright & Cypress Automation" },
+    tool: { slug: "qa-coverage-calculator", label: "QA Coverage Calculator" },
+  },
+  "API Testing": {
+    service: { slug: "api-performance-testing", label: "API & Performance Testing" },
+    tool: { slug: "api-testing-checklist", label: "API & OWASP Checklist" },
+  },
+  "AI and LLM Testing": {
+    service: { slug: "ai-testing", label: "AI & LLM Testing Services" },
+    tool: { slug: "ai-testing-checklist", label: "AI Testing Checklist" },
+  },
+  "Agentic AI and MCP Testing": {
+    service: { slug: "ai-testing", label: "AI & Agentic QA Services" },
+    tool: { slug: "ai-testing-checklist", label: "AI Testing Checklist" },
+  },
+  "Application Security Testing": {
+    service: { slug: "security-testing", label: "Application Security Testing" },
+    tool: { slug: "api-testing-checklist", label: "API & OWASP Checklist" },
+  },
+  "Performance Testing": {
+    service: { slug: "api-performance-testing", label: "k6 & JMeter Performance Testing" },
+    tool: { slug: "qa-coverage-calculator", label: "QA Coverage Calculator" },
+  },
+  "DevOps and CI/CD": {
+    service: { slug: "test-automation", label: "CI/CD Test Automation" },
+    tool: { slug: "qa-coverage-calculator", label: "QA Coverage Calculator" },
+  },
+};
 
 function Block({ block }) {
   switch (block.type) {
     case "h2":
-      return <h2 className="post-h2">{block.text}</h2>;
+      return (
+        <h2 id={slugifyHeading(block.text)} className="post-h2">
+          {block.text}
+        </h2>
+      );
     case "list":
       return block.ordered ? (
         <ol className="post-list is-ordered">
@@ -68,26 +114,48 @@ const BlogPost = ({ slug }) => {
   const newer = index > 0 ? blogPosts[index - 1] : null;
   const older = index >= 0 ? blogPosts[index + 1] ?? null : null;
 
+  const related = post
+    ? blogPosts
+        .filter((p) => p.slug !== post.slug)
+        .map((p) => ({
+          post: p,
+          score:
+            (p.category === post.category ? 2 : 0) +
+            (p.tags || []).filter((t) => (post.tags || []).includes(t)).length,
+        }))
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 2)
+        .map((item) => item.post)
+    : [];
+
   useEffect(() => {
     if (!post) return undefined;
-    document.title = `${post.title} | Ihtisham Khattak`;
-    let description = document.querySelector('meta[name="description"]');
-    const previous = description?.getAttribute("content") ?? "";
-    description?.setAttribute("content", post.excerpt);
+    applyPageSeo({
+      title: `${post.title} | Ihtisham Khattak`,
+      description: post.excerpt,
+      path: `/blog/${post.slug}`,
+      type: "article",
+      jsonLd: buildBlogPostJsonLd(post, portfolioData.personal),
+    });
     window.scrollTo({ top: 0, behavior: "auto" });
-    return () => {
-      document.title = DEFAULT_TITLE;
-      if (description) description.setAttribute("content", previous);
-    };
+    return undefined;
   }, [post]);
 
   if (!post) return null;
+  const ctxLinks = CATEGORY_LINKS[post.category] || CATEGORY_LINKS["Software Quality Assurance"];
 
   return (
     <article className="post">
       <header className="post-hero">
         <div className="container post-hero-inner">
           <Reveal>
+            <nav className="breadcrumbs" aria-label="Breadcrumb">
+              <a href="/">Home</a>
+              <span aria-hidden="true">/</span>
+              <a href="/blog">Blog</a>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">{post.title}</span>
+            </nav>
             <a href="/blog" className="post-back">
               <ArrowLeft size={15} strokeWidth={1.8} aria-hidden="true" />
               All notes
@@ -142,9 +210,13 @@ const BlogPost = ({ slug }) => {
                 {post.body
                   .filter((block) => block.type === "h2")
                   .map((block) => (
-                    <li key={block.text}>{block.text}</li>
+                    <li key={block.text}>
+                      <a href={`#${slugifyHeading(block.text)}`}>{block.text}</a>
+                    </li>
                   ))}
-                <li>Takeaways</li>
+                <li>
+                  <a href="#takeaways-title">Takeaways</a>
+                </li>
               </ul>
 
               <p className="post-aside-text">
@@ -152,11 +224,15 @@ const BlogPost = ({ slug }) => {
                 That is the conversation I like.
               </p>
 
-              <a className="btn btn-primary btn-sm post-aside-cta" href="/#contact">
+              <a className="btn btn-primary btn-sm post-aside-cta" href={`/${ctxLinks.service.slug}`}>
                 <span className="btn-label">
-                  Get in touch
+                  {ctxLinks.service.label}
                   <ArrowUpRight size={15} strokeWidth={1.8} aria-hidden="true" />
                 </span>
+              </a>
+              <a className="link-accent post-aside-tools" href={`/tools/${ctxLinks.tool.slug}`}>
+                Try {ctxLinks.tool.label}
+                <ArrowUpRight size={14} strokeWidth={1.8} aria-hidden="true" />
               </a>
             </div>
           </div>
@@ -174,6 +250,25 @@ const BlogPost = ({ slug }) => {
             ))}
           </ul>
         </section>
+
+        {related.length > 0 && (
+          <section className="post-related" aria-labelledby="related-title">
+            <h2 id="related-title" className="post-related-title">
+              Related notes
+            </h2>
+            <div className="post-related-grid">
+              {related.map((item) => (
+                <a key={item.slug} className="bezel post-related-card" href={`/blog/${item.slug}`}>
+                  <div className="bezel-in post-related-in">
+                    <span className="post-cat">{item.category}</span>
+                    <h3>{item.title}</h3>
+                    <p>{item.excerpt}</p>
+                  </div>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
 
         <nav className="post-nav" aria-label="More notes">
           <PostLink post={older} direction="older" />

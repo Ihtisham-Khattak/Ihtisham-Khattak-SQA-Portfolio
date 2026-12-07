@@ -12,19 +12,122 @@
 }
 
 .ai-frame .frame-body {
-  display: grid;
-  place-items: center;
-  min-height: 18rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 19rem;
+  padding: 1.25rem;
 }
 
-.ai-art {
-  width: min(24rem, 100%);
+.ai-inspector {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  width: 100%;
+}
+
+.ai-inspector-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.ai-inspector-label {
+  font-family: var(--font-heading);
+  font-size: 0.98rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.ai-inspector-badge {
+  padding: 0.2rem 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-line);
+  color: var(--accent-text);
+}
+
+.ai-bubble {
+  padding: 0.75rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.ai-bubble.is-bot {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+
+.ai-bubble-role {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 0.25rem;
+}
+
+.ai-bubble p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.ai-verdict {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0.15rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--accent-text);
+}
+
+.ai-verdict svg {
+  flex-shrink: 0;
+}
+
+.ai-inspector-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.84rem;
 }
 
 .probes {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.probe-btn {
+  width: 100%;
+  height: 100%;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  transition: border-color 0.25s var(--ease-out), transform 0.25s var(--ease-out);
+}
+
+.probe.is-active .probe-in {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+}
+
+.probe:hover .probe-in {
+  transform: translateY(-2px);
 }
 
 .probe-in {
@@ -72,5 +175,11 @@
 @media (min-width: 1000px) {
   .ai-grid {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .probe:hover .probe-in {
+    transform: none;
   }
 }

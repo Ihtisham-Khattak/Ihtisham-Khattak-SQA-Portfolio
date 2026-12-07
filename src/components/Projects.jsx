@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Check, ChevronLeft, ChevronRight, Compass, Globe, Smartphone, Wrench, X } from "lucide-react";
+import { ArrowUpRight, Check, ChevronLeft, ChevronRight, Compass, Globe, Smartphone, Wrench, X } from "lucide-react";
 import { usePrefersReducedMotion } from "../hooks/usePrefersReducedMotion";
 import Chapter, { SecTitle } from "./Chapter";
 import { Reveal } from "./Reveal";
@@ -96,6 +96,33 @@ function Case({ project, index, total }) {
             </li>
           ))}
         </ul>
+
+        {(project.link || project.serviceSlug || project.articleSlug) && (
+          <div className="plan-links" style={{ display: "flex", flexWrap: "wrap", gap: "0.9rem", marginTop: "0.75rem", fontSize: "0.85rem" }}>
+            {project.link && (
+              <a
+                href={project.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-accent"
+                style={{ display: "inline-flex", alignItems: "center", gap: "0.25rem" }}
+              >
+                View on GitHub
+                <ArrowUpRight size={14} strokeWidth={1.8} aria-hidden="true" />
+              </a>
+            )}
+            {project.serviceSlug && (
+              <a href={`/${project.serviceSlug}`} className="link-accent">
+                Related service
+              </a>
+            )}
+            {project.articleSlug && (
+              <a href={`/blog/${project.articleSlug}`} className="link-accent">
+                Related note
+              </a>
+            )}
+          </div>
+        )}
       </div>
     </article>
   );

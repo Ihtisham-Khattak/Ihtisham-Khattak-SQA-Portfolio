@@ -1,12 +1,11 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Clock } from "lucide-react";
 import { blogPosts, formatPostDate } from "../data/blogData";
+import { applyPageSeo, buildBlogIndexJsonLd } from "../utils/seo";
 import { Reveal } from "./Reveal";
 import "./Blog.css";
 
 export const POSTS_PER_PAGE = 10;
-
-const DEFAULT_TITLE = "Ihtisham Khattak — Senior QA Engineer";
 
 function readPageParam() {
   const raw = Number(new URLSearchParams(window.location.search).get("page"));
@@ -121,28 +120,31 @@ function Pagination({ page, total, totalPosts }) {
 }
 
 const Blog = () => {
-  const totalPages = Math.max(1, Math.ceil(blogPosts.length / POSTS_PER_PAGE));
+  const categories = ["All", ...new Set(blogPosts.map((p) => p.category))];
+  const [selectedCategory, setSelectedCategory] = useState("All");
+  const filteredPosts =
+    selectedCategory === "All"
+      ? blogPosts
+      : blogPosts.filter((p) => p.category === selectedCategory);
+  const totalPages = Math.max(1, Math.ceil(filteredPosts.length / POSTS_PER_PAGE));
   const requested = readPageParam();
   const page = Math.min(Math.max(requested, 1), totalPages);
   const start = (page - 1) * POSTS_PER_PAGE;
-  const posts = blogPosts.slice(start, start + POSTS_PER_PAGE);
+  const posts = filteredPosts.slice(start, start + POSTS_PER_PAGE);
 
   useEffect(() => {
-    document.title =
-      page > 1 ? `Notes, page ${page} | Ihtisham Khattak` : "Notes | Ihtisham Khattak, Senior QA Engineer";
-    let description = document.querySelector('meta[name="description"]');
-    const previous = description?.getAttribute("content") ?? "";
-    if (description) {
-      description.setAttribute(
-        "content",
-        "Field notes on test automation, API testing, AI quality and the bugs that get past a green suite."
-      );
-    }
-    return () => {
-      document.title = DEFAULT_TITLE;
-      if (description) description.setAttribute("content", previous);
-    };
-  }, [page]);
+    const title =
+      page > 1
+        ? `Notes, page ${page} | Ihtisham Khattak`
+        : "Technical Notes on QA, Test Automation & AI Testing | Ihtisham Khattak";
+    applyPageSeo({
+      title,
+      description:
+        "Field notes on Playwright, Cypress, API testing, AI/LLM quality assurance, security, and software testing strategy.",
+      path: page > 1 ? `/blog?page=${page}` : "/blog",
+      jsonLd: buildBlogIndexJsonLd(filteredPosts),
+    });
+  }, [page, filteredPosts]);
 
   // A hand-typed page=99 still shows the last page; make the address bar agree.
   useEffect(() => {
@@ -175,8 +177,22 @@ const Blog = () => {
 
             <div className="blog-hero-foot">
               <span className="blog-count">
-                {blogPosts.length} notes · {totalPages} pages
+                {filteredPosts.length} notes · {totalPages} {totalPages === 1 ? "page" : "pages"}
               </span>
+            </div>
+
+            <div className="blog-filters" role="group" aria-label="Filter notes by category">
+              {categories.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  className={`blog-filter-btn${selectedCategory === cat ? " is-active" : ""}`}
+                  aria-pressed={selectedCategory === cat}
+                  onClick={() => setSelectedCategory(cat)}
+                >
+                  {cat}
+                </button>
+              ))}
             </div>
           </Reveal>
         </div>
@@ -201,7 +217,7 @@ const Blog = () => {
           )}
 
           {totalPages > 1 && (
-            <Pagination page={page} total={totalPages} totalPosts={blogPosts.length} />
+            <Pagination page={page} total={totalPages} totalPosts={filteredPosts.length} />
           )}
         </div>
       </section>

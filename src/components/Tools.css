@@ -1,0 +1,283 @@
+.tools-page,
+.tool-page {
+  padding: clamp(6rem, 10vw, 8rem) 0 4rem;
+}
+
+.tools-title,
+.tool-page-title {
+  margin: 0.8rem 0 1rem;
+  font-size: clamp(2.1rem, 3.6vw + 1rem, 3.8rem);
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+
+.tools-title .tail {
+  color: var(--accent-text);
+}
+
+.tools-lead,
+.tool-page-desc {
+  max-width: 44rem;
+  color: var(--ink-muted);
+  margin-bottom: 2.2rem;
+}
+
+.tools-hub-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 820px) {
+  .tools-hub-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.tool-hub-in {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+}
+
+.tool-hub-cat,
+.tool-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--accent-text);
+  margin: 0;
+}
+
+.tool-hub-title {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.tool-hub-desc {
+  margin: 0;
+  color: var(--ink-muted);
+  flex: 1;
+}
+
+.tool-hub-audience {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--ink-faint);
+}
+
+.tool-hub-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 500;
+  color: var(--accent-text);
+}
+
+.tool-workspace {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 860px) {
+  .tool-workspace {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+}
+
+.tool-panel-in {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.tool-panel-in h2 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+
+.tool-inputs-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 560px) {
+  .tool-inputs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.tool-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+
+.tool-field input {
+  padding: 0.65rem 0.85rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+}
+
+.tool-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+}
+
+.tool-metrics dt {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.tool-metrics dd {
+  margin: 0.2rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: var(--accent-text);
+}
+
+.checklist-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.checklist-scopes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.checklist-progress {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--accent-text);
+}
+
+.checklist-items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.checklist-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+}
+
+.checklist-row input[type="checkbox"] {
+  margin-top: 0.25rem;
+  accent-color: var(--accent-text);
+  width: 16px;
+  height: 16px;
+}
+
+.checklist-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.tool-cta-box {
+  margin-top: 2rem;
+}
+
+.tool-cta-in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.tool-cta-in h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.25rem;
+}
+
+.tool-cta-in p {
+  margin: 0;
+  color: var(--ink-muted);
+}
+
+.tool-other {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.tool-field-full {
+  grid-column: 1 / -1;
+}
+
+.tool-field select,
+.tool-field textarea {
+  padding: 0.65rem 0.85rem;
+  font: inherit;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  resize: vertical;
+}
+
+.tool-markdown-preview {
+  margin: 0;
+  padding: 1rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 26rem;
+  overflow-y: auto;
+}
+
+.tool-guide-grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+@media (min-width: 760px) {
+  .tool-guide-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.tool-guide-text {
+  margin: 0;
+  color: var(--ink-muted);
+}
+
+.tool-related-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}

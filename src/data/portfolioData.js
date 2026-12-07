@@ -15,24 +15,26 @@ export const portfolioData = {
   },
 
   hero: {
-    status: "Available for opportunities",
+    status: "Available for opportunities & consulting",
     name: "Ihtisham Khattak",
+    positioning: "Software Quality Assurance Engineer | Test Automation | AI & LLM Testing",
     subheadline: [
-      { strong: "Senior QA Engineer" },
-      " crafting ",
-      { strong: "reliable software" },
-      " through test automation, API testing, and ",
-      { strong: "AI/LLM quality assurance" },
-      ".",
+      "I help engineering teams improve ",
+      { strong: "software reliability" },
+      " through ",
+      { strong: "test automation" },
+      ", API & performance testing, ",
+      { strong: "AI/LLM evaluation" },
+      ", and security-focused quality assurance.",
     ],
-    experience: "3+ years experience",
+    experience: "4+ years experience",
   },
 
   stats: [
-    { value: "3+", label: "Years in QA" },
+    { value: "4+", label: "Years in QA" },
     { value: "95%+", label: "Test coverage achieved" },
     { value: "60%", label: "Less manual testing effort" },
-    { value: "2", label: "Companies · multiple client projects" },
+    { value: "3", label: "Companies · multiple client projects" },
   ],
 
   about: {
@@ -79,7 +81,10 @@ export const portfolioData = {
           { label: "AI Chatbot Testing", icon: "chatbot" },
           { label: "LLM Testing", icon: "llm" },
           { label: "Hallucination Testing", icon: "hallucination" },
+          { label: "RAG Evaluation", icon: "llm" },
           { label: "Context Retention Testing", icon: "context" },
+          { label: "Prompt Injection Testing", icon: "prompt" },
+          { label: "Agentic AI & MCP Testing", icon: "automation" },
           { label: "Prompt Engineering", icon: "prompt" },
           { label: "AI-Assisted Test Generation", icon: "aigen" },
           { label: "Regression Testing", icon: "regression" },
@@ -90,12 +95,15 @@ export const portfolioData = {
       },
       {
         id: "automation-api",
-        title: "Test Automation & API",
+        title: "Test Automation, API & Performance",
         items: [
           { label: "Playwright", icon: "playwright" },
           { label: "Cypress", icon: "cypress" },
-          { label: "Postman", icon: "postman" },
+          { label: "Postman & Newman", icon: "postman" },
           { label: "API Automation", icon: "api" },
+          { label: "OWASP & API Security", icon: "target" },
+          { label: "k6 Load Testing", icon: "performance" },
+          { label: "JMeter", icon: "performance" },
         ],
       },
       {
@@ -109,12 +117,14 @@ export const portfolioData = {
       },
       {
         id: "cicd",
-        title: "CI/CD & DevOps",
+        title: "CI/CD, Cloud & DevOps",
         items: [
           { label: "Git", icon: "git" },
           { label: "GitHub", icon: "github" },
           { label: "GitHub Actions", icon: "githubactions" },
+          { label: "Jenkins", icon: "workflow" },
           { label: "Docker", icon: "docker" },
+          { label: "AWS Fundamentals", icon: "workflow" },
         ],
       },
       {
@@ -160,6 +170,23 @@ export const portfolioData = {
   },
 
   experience: [
+    {
+      role: "Project Manager & QA Engineer",
+      company: "Metodovicon",
+      location: "Spain",
+      duration: "Mar 2023 – Present",
+      current: true,
+      highlights: [
+        "Gather client requirements, clarify technical needs, and translate business objectives into actionable tasks.",
+        "Analyze requirements, document technical specifications, and assign tasks to development teams.",
+        "Coordinate with stakeholders and developers to track progress and ensure timely delivery.",
+        "Conducted API and integration testing to verify backend functionality, data integrity, and reliable communication between services.",
+        "Perform API performance and load testing using k6.",
+        "Develop automated end-to-end tests using Playwright and leverage MCP integrations and AI-assisted tools to improve testing efficiency.",
+        "Conduct functional, regression, and compatibility testing for mobile applications, tracking defects and supporting release readiness.",
+      ],
+      tags: ["Project Management", "Playwright", "k6", "MCP", "API Testing", "Mobile QA"],
+    },
     {
       role: "Senior Software Quality Assurance Engineer",
       company: "Nextpak Agile Solutions",
@@ -273,6 +300,24 @@ export const portfolioData = {
   // what was tested; platform is "web" or "mobile".
   projects: [
     {
+      "id": "pulsar",
+      "title": "Pulsar",
+      "category": "Open-source QA tool",
+      "domain": "API & k6 Performance Testing UI",
+      "platform": "web",
+      "headline": { "label": "Built with", "value": "Next.js + Grafana k6" },
+      "description": "Open-source browser interface on top of Grafana k6 that lets QA engineers test APIs for both functional correctness and load performance without writing scripts first.",
+      "techStack": ["TypeScript", "Next.js", "Grafana k6", "GitHub Actions"],
+      "serviceSlug": "api-performance-testing",
+      "articleSlug": "api-testing-beyond-the-happy-path",
+      "facts": [
+        { "icon": "platform", "label": "Platform", "text": "Web UI & k6 runner" },
+        { "icon": "tooling", "label": "Capabilities", "text": "Three-step builder, localhost testing, auth flows, JSON/status checks, p95 thresholds & run comparison." },
+      ],
+      "link": "https://github.com/Ihtisham-Khattak/pulsar",
+      "private": false
+    },
+    {
       "id": "nexa",
       "title": "Nexa",
       "category": "Web automation",
@@ -281,6 +326,8 @@ export const portfolioData = {
       "headline": { "label": "Tested with", "value": "Playwright MCP" },
       "description": "Web application tested end to end with browser automation driven through the Playwright MCP, alongside other current testing tools.",
       "techStack": ["Playwright MCP"],
+      "serviceSlug": "test-automation",
+      "articleSlug": "driving-a-browser-with-an-agent",
       "facts": [
         { "icon": "platform", "label": "Platform", "text": "Web application" },
         { "icon": "tooling", "label": "Tooling", "text": "Playwright MCP, alongside other current testing tools." },
@@ -297,6 +344,8 @@ export const portfolioData = {
       "headline": { "label": "Tested with", "value": "Playwright MCP" },
       "description": "Web application tested end to end with browser automation driven through the Playwright MCP, alongside other current testing tools.",
       "techStack": ["Playwright MCP"],
+      "serviceSlug": "test-automation",
+      "articleSlug": "flaky-tests-are-a-signal",
       "facts": [
         { "icon": "platform", "label": "Platform", "text": "Web application" },
         { "icon": "tooling", "label": "Tooling", "text": "Playwright MCP, alongside other current testing tools." },
@@ -313,6 +362,8 @@ export const portfolioData = {
       "headline": { "label": "Tested with", "value": "Appium MCP" },
       "description": "Mobile application tested through the Appium MCP, with Appium and Scrcpy.",
       "techStack": ["Appium MCP", "Appium", "Scrcpy"],
+      "serviceSlug": "software-quality-assurance",
+      "articleSlug": "exploratory-testing-inside-a-sprint",
       "facts": [
         { "icon": "platform", "label": "Platform", "text": "Mobile application" },
         { "icon": "tooling", "label": "Tooling", "text": "Appium MCP, Scrcpy." },
@@ -329,6 +380,8 @@ export const portfolioData = {
       "headline": { "label": "Tested with", "value": "Appium MCP" },
       "description": "Mobile application tested through the Appium MCP, with Appium and Scrcpy.",
       "techStack": ["Appium MCP", "Appium", "Scrcpy"],
+      "serviceSlug": "software-quality-assurance",
+      "articleSlug": "a-test-plan-is-a-risk-map",
       "facts": [
         { "icon": "platform", "label": "Platform", "text": "Mobile application" },
         { "icon": "tooling", "label": "Tooling", "text": "Appium MCP, Scrcpy." },
@@ -345,6 +398,8 @@ export const portfolioData = {
       "headline": { "label": "Tested with", "value": "Playwright MCP" },
       "description": "Web application tested end to end with browser automation driven through the Playwright MCP, alongside other current testing tools.",
       "techStack": ["Playwright MCP"],
+      "serviceSlug": "test-automation",
+      "articleSlug": "driving-a-browser-with-an-agent",
       "facts": [
         { "icon": "platform", "label": "Platform", "text": "Web application" },
         { "icon": "tooling", "label": "Tooling", "text": "Playwright MCP, alongside other current testing tools." },
@@ -353,6 +408,64 @@ export const portfolioData = {
       "private": true
     }
   ],
+
+  services: {
+    title: "How I help engineering teams ship",
+    intro:
+      "Focused QA, automation, security, and AI evaluation engagements designed for product teams, startups, and enterprises.",
+    items: [
+      {
+        id: "qa-strategy-pm",
+        slug: "software-quality-assurance",
+        icon: "target",
+        title: "Software Quality Assurance & Strategy",
+        audience: "Founders, PMs & engineering teams",
+        text: "Risk-based test planning, exploratory testing, regression governance, and Agile QA delivery leadership from kickoff to release.",
+        cta: "Explore Software QA",
+        intent: "Senior QA / Project Management",
+      },
+      {
+        id: "qa-automation",
+        slug: "test-automation",
+        icon: "automation",
+        title: "Test Automation & CI/CD",
+        audience: "Product & engineering teams",
+        text: "End-to-end Playwright and Cypress frameworks integrated into GitHub Actions, Jenkins, and Docker so regressions are caught before merge.",
+        cta: "Explore Test Automation",
+        intent: "QA Automation Audit",
+      },
+      {
+        id: "ai-llm-testing",
+        slug: "ai-testing",
+        icon: "llm",
+        title: "AI, LLM & Agentic QA",
+        audience: "AI product & RAG teams",
+        text: "Structured evaluation for chatbots, voice agents, RAG pipelines, and MCP workflows—covering hallucinations, context retention, and prompt injection.",
+        cta: "Explore AI & LLM Testing",
+        intent: "AI & LLM Testing Project",
+      },
+      {
+        id: "api-performance",
+        slug: "api-performance-testing",
+        icon: "api",
+        title: "API & Performance Testing",
+        audience: "Backend & platform teams",
+        text: "Contract and integration suites with Postman/Newman alongside k6 and JMeter load testing baselines and bottleneck analysis.",
+        cta: "Explore API & Performance",
+        intent: "API, Security & Performance Testing",
+      },
+      {
+        id: "security-testing",
+        slug: "security-testing",
+        icon: "hallucination",
+        title: "Application & API Security Testing",
+        audience: "Security-conscious product teams",
+        text: "OWASP API Top 10 validation, authentication/authorization edge cases, access control checks, and prompt injection defense.",
+        cta: "Explore Security Testing",
+        intent: "API, Security & Performance Testing",
+      },
+    ],
+  },
 
   testimonials: [
     {

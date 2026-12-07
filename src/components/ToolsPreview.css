@@ -1,0 +1,56 @@
+.tools-preview-grid {
+  display: grid;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+@media (min-width: 820px) {
+  .tools-preview-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.tool-preview-in {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+}
+
+.tool-preview-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent-text);
+  margin: 0;
+}
+
+.tool-preview-title {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.tool-preview-desc {
+  margin: 0;
+  color: var(--ink-muted);
+  flex: 1;
+}
+
+.tool-preview-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 500;
+  color: var(--accent-text);
+  margin-top: 0.35rem;
+}
+
+.tools-preview-foot {
+  margin-top: 1.5rem;
+}

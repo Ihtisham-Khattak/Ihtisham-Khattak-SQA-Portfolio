@@ -9,6 +9,7 @@ import "./Navbar.css";
 
 const links = [
   { name: "About", id: "about" },
+  { name: "Services", id: "services" },
   { name: "Skills", id: "skills" },
   { name: "Experience", id: "experience" },
   { name: "Projects", id: "projects" },
@@ -17,7 +18,7 @@ const links = [
 ];
 
 // Floating glass pill, centred at the top: wordmark, links, and two actions.
-export default function Navbar({ isHome = true, isBlog = false }) {
+export default function Navbar({ isHome = true, isBlog = false, isTools = false }) {
   const [active, setActive] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
   const reducedMotion = usePrefersReducedMotion();
@@ -80,7 +81,6 @@ export default function Navbar({ isHome = true, isBlog = false }) {
           <a href={isHome ? "#top" : "/"} className="nav-brand" onClick={closeMenu}>
             <img className="nav-logo logo-on-light" src={ikMark} alt="" width="32" height="32" />
             <img className="nav-logo logo-on-dark" src={ikMarkInverse} alt="" width="32" height="32" />
-            <span className="nav-name">Ihtisham Khattak</span>
           </a>
 
           <nav className="nav-links" aria-label="Primary">
@@ -94,6 +94,13 @@ export default function Navbar({ isHome = true, isBlog = false }) {
                 {l.name}
               </a>
             ))}
+            <a
+              href="/tools"
+              className={isTools ? "is-active" : ""}
+              aria-current={isTools ? "page" : undefined}
+            >
+              Tools
+            </a>
             <a
               href="/blog"
               className={isBlog ? "is-active" : ""}
@@ -159,12 +166,23 @@ export default function Navbar({ isHome = true, isBlog = false }) {
               ))}
               <li>
                 <a
+                  href="/tools"
+                  className={isTools ? "is-active" : ""}
+                  aria-current={isTools ? "page" : undefined}
+                  onClick={closeMenu}
+                >
+                  <span aria-hidden="true">{String(links.length + 1).padStart(2, "0")}</span>
+                  Tools
+                </a>
+              </li>
+              <li>
+                <a
                   href="/blog"
                   className={isBlog ? "is-active" : ""}
                   aria-current={isBlog ? "page" : undefined}
                   onClick={closeMenu}
                 >
-                  <span aria-hidden="true">{String(links.length + 1).padStart(2, "0")}</span>
+                  <span aria-hidden="true">{String(links.length + 2).padStart(2, "0")}</span>
                   Blog
                 </a>
               </li>

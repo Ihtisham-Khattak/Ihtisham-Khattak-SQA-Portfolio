@@ -7,6 +7,7 @@ import "./Footer.css";
 
 const links = [
   { name: "About", id: "about" },
+  { name: "Services", id: "services" },
   { name: "Skills", id: "skills" },
   { name: "Experience", id: "experience" },
   { name: "Projects", id: "projects" },
@@ -74,6 +75,7 @@ const Footer = ({ personal, theme, onSetTheme, isHome = true }) => {
                 {l.name}
               </a>
             ))}
+            <a href="/tools">Tools</a>
             <a href="/blog">Blog</a>
           </nav>
           <p className="footer-meta">
